@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TN Team Board</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Barlow";font-weight:500;src:url(barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;src:url(barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(barlow-condensed-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#17181a;--panel:#212326;--rule:#383b40;--ink:#fff;--soft:#b9bdc4;--orange:#e97132;--black:#141414;--ly:#70757d;--base:min(calc(100vw/72),calc(100dvh/153.5))}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{font-size:var(--base);height:100%}
+body{min-height:100%;background:var(--bg);color:var(--ink);color-scheme:dark;font:500 1.45rem/1.35 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,.n{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;line-height:1}
+h2{font-size:2.3rem;margin-bottom:1.1rem}
+.soft{color:var(--soft)}
+.board{min-height:100dvh;display:grid;grid-template:"top" auto "road" auto "hero" auto "chart" minmax(20rem,1fr) "team" auto "low" auto "foot" auto/minmax(0,1fr)}
+.board>*{padding-inline:3rem}
+</style><style>
+.locked .board{display:none}#gate{display:none}.locked #gate{min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;font-size:17px;text-align:center}
+#gate img{width:min(280px,70vw);height:auto}#gate h1{font-size:34px}#gate form{display:grid;gap:12px;width:min(340px,86vw)}#gate label{color:var(--soft)}
+#code{font:600 20px Barlow,Arial;text-align:center;letter-spacing:.06em;padding:12px;min-height:48px;border-radius:6px;border:1px solid #70757d;background:var(--panel);color:#fff}#code:focus-visible{outline:3px solid var(--orange)}
+#gate button{font-size:17px;min-height:48px;border-radius:6px;background:var(--orange);color:var(--black);border:0}#msg{min-height:1.4em}
+</style></head><body class="locked"><main id="gate"><img src="logo.png" alt="Transport National"><h1>Team board</h1><form id="open"><label for="code">Enter the team code</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Open the board</button></form><p id="msg" role="status"></p><p class="soft">You only need to do this once on each device.</p></main><div class="board">
+<style>
+header{grid-area:top;display:flex;align-items:center;gap:2rem;padding-block:1.8rem}
+header img{height:5.4rem;width:auto;display:block}
+header h1{font-size:2.6rem;margin-left:auto;text-align:right}header p{font-size:1.5rem;margin-top:.4rem}
+.tools{display:flex;gap:.8rem}button{font:600 max(1.35rem,13px)/1 Barlow,Arial,sans-serif;color:#fff;background:var(--panel);border:1px solid var(--rule);border-radius:.5rem;padding:0 1.2rem;min-height:3.6rem;cursor:pointer}
+button:hover{background:#33363a}button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}[hidden]{display:none!important}
+</style>
+<header><img src="logo.png" alt="Transport National"><h1>Sales board<p class="soft" id="clock"></p></h1>
+<div class="tools"><button id="cheer">Celebrate</button><button id="motion">Pause motion</button><button id="full">Full screen</button></div></header>
+<style>
+.road{grid-area:road;position:relative;height:15.8rem;overflow:hidden;padding:0!important;background:linear-gradient(var(--s1),var(--s2));cursor:pointer;contain:strict}
+.road>*{position:absolute}.road svg{display:block}
+.day{--s1:#5f9fce;--s2:#cfe3ec;--far:#8fb0b8;--near:#4f7a4a}.dawn{--s1:#5d6f9c;--s2:#f6b98a;--far:#8c7f95;--near:#4a5f4a}.dusk{--s1:#41406e;--s2:#ee8a56;--far:#6d5570;--near:#33443c}.night{--s1:#0c1226;--s2:#263457;--far:#1c2740;--near:#14202a}
+.day.snow{--near:#eef3f6}.dawn.snow{--near:#d9d5de}.dusk.snow{--near:#a99fb6}.night.snow{--near:#5d6c87}
+#orb{width:3.6rem;height:3.6rem;margin:-1.8rem;border-radius:50%;background:#ffe9a8}.night #orb{background:#e8ecf5;width:2.6rem;height:2.6rem}
+#stars{inset:0 0 40%;opacity:0;background:radial-gradient(circle,#fff .1rem,transparent .13rem) 2rem 1rem/11rem 5rem,radial-gradient(circle,#c9d4ee .08rem,transparent .11rem) 7rem 3rem/17rem 7rem}.night #stars{opacity:.85}
+.cloud{left:-22rem;width:14rem;height:2.4rem;border-radius:2rem;background:#fff;opacity:.55;animation:across 150s linear infinite}.cloud::after{content:"";position:absolute;left:3rem;bottom:.7rem;width:6rem;height:3.4rem;border-radius:3rem 3rem 1rem 1rem;background:inherit}.night .cloud{opacity:.09}
+@keyframes across{to{transform:translateX(calc(100vw + 44rem))}}
+.land{left:0;bottom:3.6rem;width:400rem;display:flex;animation:land linear infinite}.land svg{flex:none;width:200rem;height:7rem}@keyframes land{to{transform:translateX(-50%)}}
+#tar{inset:auto 0 0;height:3.7rem;background:#33363b;border-top:.25rem solid #8b8f96}
+#dash{bottom:.65rem;left:0;width:calc(100% + 8rem);height:.28rem;background:repeating-linear-gradient(90deg,#f3c545 0 4rem,transparent 4rem 8rem);animation:dash .75s linear infinite}@keyframes dash{to{transform:translateX(-8rem)}}
+#sign{bottom:3.6rem;left:50%;margin-left:-15rem;width:30rem;height:11.6rem;animation:sign 30s linear infinite}@keyframes sign{from{transform:translateX(calc(50vw + 17rem))}to{transform:translateX(calc(-50vw - 17rem))}}
+#sign div{height:5.8rem;background:#17181a;border:.25rem solid #fff;border-radius:.5rem;color:#fff;text-align:center;padding:.35rem 1rem 0;position:relative;z-index:1}#sign::before,#sign::after{content:"";position:absolute;bottom:0;width:.7rem;height:6.4rem;background:#6b7078;left:5rem}#sign::after{left:auto;right:5rem}
+#sign span{display:block;font-size:1.45rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sign b{display:block;font:700 2.7rem/1 "Barlow Condensed",Arial;margin-top:.2rem;white-space:nowrap}
+#convoy{left:0;right:0;bottom:1.1rem;display:flex;justify-content:center;animation:convoy 80s ease-in-out infinite}#convoy svg{height:auto;flex:none;overflow:visible}
+@keyframes convoy{0%{transform:translateX(-115%)}8%{transform:none}50%{transform:translateX(3%)}92%{transform:none}100%{transform:translateX(115%)}}
+.wr{animation-direction:reverse!important}.wh,.wr{transform-box:fill-box;transform-origin:center;animation:spin .8s steps(10) infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.amber{animation:amber 1s steps(1) infinite}@keyframes amber{50%{opacity:.15}}.beam{opacity:0}.night .beam,.dusk .beam,.dawn .beam{opacity:.22}
+#flakes{inset:-10rem 0 0;display:none;background:radial-gradient(circle,#fff .13rem,transparent .17rem) 0 0/9rem 10rem,radial-gradient(circle,#fff .09rem,transparent .13rem) 4rem 3rem/7rem 5rem;opacity:.8;animation:flakes 9s linear infinite}.snow #flakes{display:block}@keyframes flakes{to{transform:translateY(10rem)}}
+#toast{left:50%;top:1.2rem;transform:translate(-50%,-10rem);background:var(--orange);color:var(--black);font:700 3rem/1 "Barlow Condensed",Arial;padding:1.1rem 2rem;border-radius:.6rem;white-space:nowrap;transition:transform .6s cubic-bezier(.2,1.4,.4,1);visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
+#party{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9;padding:0!important}#party i{position:absolute;top:-3rem;width:1rem;height:1.6rem;animation:fall linear both}@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+.hero{position:relative;overflow:hidden;isolation:isolate}.hero::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -11.3137rem;background:repeating-linear-gradient(-45deg,rgb(255 255 255/.09) 0 4rem,transparent 4rem 8rem);animation:haz 14s linear infinite}@keyframes haz{to{transform:translateX(11.3137rem)}}
+.mo .b span{animation:up 1.1s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*70ms)}@keyframes up{from{height:0}}
+.mo .t::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0;animation:wave 9s ease-in-out infinite;animation-delay:calc(var(--i)*160ms + 2s)}@keyframes wave{0%,14%,100%{opacity:0}6%{opacity:.5}}
+.bar{position:relative;overflow:hidden;animation:wide 1.2s cubic-bezier(.2,.9,.3,1) both}@keyframes wide{from{width:0}}
+#reps tr td{transition:background-color .5s}#reps tr.lit td{background:#33373c}.lit .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:.75;animation:shine 1.6s ease-in-out both}@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.low li{animation:slide .6s ease-out both;animation-delay:calc(var(--i)*70ms)}@keyframes slide{from{opacity:0;transform:translateY(1.2rem)}}
+.low li s{text-decoration:none;color:var(--orange);margin-right:.7rem}
+@media (max-width:599px){#rig{display:none}.tools{flex-wrap:wrap}}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}.still #sign{margin-left:-15rem}.still #convoy{padding-top:0}.still .cloud{left:12%}
+#rig{left:1.2rem;top:1rem;background:rgb(23 24 26/.82);border-radius:.5rem;padding:.6rem 1rem;color:#fff;font-size:1.3rem;line-height:1.25}#rig b{display:block;font:600 1.7rem/1.1 "Barlow Condensed",Arial}
+</style>
+<div class="road day" id="road" title="Click for confetti"><div id="stars"></div><div id="orb"></div><div class="cloud" style="top:1.6rem"></div><div class="cloud" style="top:3.6rem;animation-delay:-55s;animation-duration:190s"></div><div class="cloud" style="top:.8rem;animation-delay:-120s;animation-duration:170s"></div>
+<div class="land" id="far" style="animation-duration:420s"></div><div class="land" id="near" style="animation-duration:130s"></div><div id="sign"><div><span id="sg1">Transport National</span><b id="sg2">Sales board</b></div></div>
+<div id="tar"></div><div id="dash"></div><div id="convoy"></div><div id="flakes"></div><div id="rig"><b id="rig1"></b><span id="rig2"></span></div><div id="toast" role="status"></div></div>
+<style>
+.hero{grid-area:hero;background:var(--orange);color:var(--black);display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;padding-block:1.8rem;align-items:center}
+.hero .lab{font-size:1.7rem;font-weight:600}.hero .big{font-size:10.6rem;font-weight:700;letter-spacing:-.02em;margin:.5rem 0 .8rem}
+.hero .mid{font-size:5rem;font-weight:700}.hero small{font-size:1.5rem;display:block;margin-top:.3rem}
+.pair{display:grid;gap:1.5rem}.pair div+div{border-top:2px solid rgb(20 20 20/.35);padding-top:1.5rem}
+</style>
+<section class="hero"><div><p class="lab" id="yl">Invoiced this year</p><p class="n big" id="y">–</p><p class="lab" id="yc">Loading the latest numbers</p><small id="yf"></small></div>
+<div class="pair"><div><p class="lab" id="ml">This month</p><p class="n mid" id="m">–</p><small id="mc"></small></div><div><p class="lab" id="wl">This week</p><p class="n mid" id="w">–</p><small id="wc"></small></div></div></section>
+<style>
+.chart{grid-area:chart;display:flex;flex-direction:column;padding-block:2.2rem 1.4rem}
+.chart h2 span{font:500 1.45rem Barlow,Arial,sans-serif;margin-left:1.6rem}.chart i{display:inline-block;width:1.2rem;height:1.2rem;margin-right:.6rem;vertical-align:-.1rem}
+#bars{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem;min-height:14rem}
+.mo{display:grid;grid-template-rows:minmax(0,1fr) auto;text-align:center;font-size:1.4rem;gap:.5rem}
+.mo .b{display:flex;align-items:flex-end;gap:2px;border-bottom:2px solid var(--rule);padding-top:2.2rem}.mo .b span{flex:1;position:relative;border-radius:.3rem .3rem 0 0;min-height:1px}
+.mo .t{background:var(--orange);flex:1.7!important}.mo .l{background:var(--ly)}.mo b{position:absolute;bottom:calc(100% + .3rem);left:50%;transform:translateX(-50%);font:600 1.65rem "Barlow Condensed",Arial;white-space:nowrap}
+</style>
+<section class="chart"><h2>Revenue by month<span class="soft" id="key"></span></h2><div id="bars"></div></section>
+<style>
+.team{grid-area:team;background:var(--panel);padding-block:2rem 1.6rem}
+table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--soft);font-size:1.4rem;text-align:right;padding-bottom:.6rem}th:first-child,td:first-child{text-align:left}
+td{border-top:1px solid var(--rule);padding:.72rem 0;text-align:right;font-size:1.75rem;white-space:nowrap}td.y{font:600 2.3rem/1 "Barlow Condensed",Arial}
+td:first-child{width:52%;padding-right:2rem}.who{display:grid;grid-template-columns:15rem minmax(0,1fr);align-items:center}.bar{height:1rem;background:var(--orange);border-radius:.3rem;min-width:.3rem}
+tr.sum td{border-top:2px solid var(--orange);font-weight:600}tr.oth td{color:var(--soft);font-size:1.45rem;padding-block:.5rem}tr.oth td.y{font-size:1.7rem}
+</style>
+<section class="team"><h2>Sales team standings</h2><table><thead><tr><th>Account manager</th><th id="tw">Week</th><th id="tm">Month</th><th>Year to date</th></tr></thead><tbody id="reps"></tbody></table></section>
+<style>
+.low{grid-area:low;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.6rem;padding-block:2rem 1.2rem}
+.low li{display:flex;justify-content:space-between;gap:1.4rem;border-top:1px solid var(--rule);padding:.62rem 0;align-items:center}ul{list-style:none;padding:0}
+.low li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.low li em{font-style:normal;color:var(--soft);display:block;font-size:1.3rem;overflow:hidden;text-overflow:ellipsis}.low li b{font:600 2rem "Barlow Condensed",Arial;white-space:nowrap}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1rem}.stages b{font:600 3.4rem/1 "Barlow Condensed",Arial;display:block}.stages span{font-size:1.3rem;line-height:1.2;color:var(--soft);display:block;margin-top:.3rem}
+.low .day{font:500 1.35rem Barlow,Arial;color:var(--soft)}.new{color:var(--orange)}
+footer{grid-area:foot;padding-block:1.2rem 1.6rem;font-size:1.3rem;color:var(--soft)}footer .warn{color:#fff;font-weight:600}
+@media (min-aspect-ratio:1/1) and (min-width:700px){:root{--base:min(calc(100vw/128),calc(100dvh/112))}.board{grid-template:"top top" auto "road road" auto "gap gap" 1.6rem "hero team" auto "chart team" minmax(16rem,1fr) "low low" auto "foot foot" auto/minmax(0,1.05fr) minmax(0,1fr)}.team{margin-right:3rem;padding-inline:2.4rem}td:first-child{width:42%;padding-right:.6rem}.who{grid-template-columns:14rem minmax(0,1fr)}td{padding-block:1.3rem}tr.oth td{padding-block:.9rem}td.y{font-size:2rem}td+td,th+th{padding-left:1rem}th{white-space:nowrap}.hero{margin-left:3rem;padding-inline:2.4rem}.hero .big{font-size:8rem}.hero .mid{font-size:4rem}header{padding-block:1.2rem}footer{padding-block:.8rem 1rem}}
+@media (max-width:599px){:root{--base:10px}.board>*{padding-inline:16px}header{flex-wrap:wrap}.hero,.low{grid-template-columns:minmax(0,1fr)}.hero .big{font-size:8.4rem}.chart{height:34rem}#bars{gap:.3rem}.mo b{font-size:1.3rem}.mo{font-size:1.3rem}td{font-size:1.5rem}td:first-child{width:auto;padding-right:.8rem;white-space:normal}.who{display:block}.bar{height:.5rem;margin-top:.4rem}td.y{font-size:1.75rem}tr.oth td.y{font-size:1.5rem}th{font-size:1.3rem;padding-left:.8rem}.stages{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="low"><div><h2 id="ah">Top accounts this month</h2><ul id="acc"></ul></div>
+<div><h2 id="ph">Open pipeline</h2><div class="stages" id="st"></div><ul id="mv"></ul></div></section>
+<div id="party" aria-hidden="true"></div>
+<footer><p id="s1">Waiting for the first update.</p><p id="s2"></p></footer>
+</div>
+<script>{
+const $=i=>document.getElementById(i),set=(i,t)=>{$(i).textContent=t};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const N=v=>Number(v)||0,sg=v=>N(v)<0?'-':'';
+const full=v=>sg(v)+'$'+Math.abs(Math.round(N(v))).toLocaleString('en-US');
+const M=(v,d=2)=>{const a=Math.abs(N(v));return sg(v)+(a>=999500?'$'+(a/1e6).toFixed(d)+'M':a>=1000?'$'+Math.round(a/1e3)+'K':'$'+Math.round(a))};
+const D=(s,o)=>{const[y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',o)};
+const stamp=s=>new Date(s).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const pct=(a,b)=>N(b)>0?(a>=b?'Up ':'Down ')+Math.abs((a/b-1)*100).toFixed(1)+'% from ':'Against ';
+let rev=null,crm=null,note='';
+function drawRev(){const r=rev,Y=String(r.through).slice(0,4),L=Y-1,md={month:'short',day:'numeric'},mo=D(r.through,{month:'long'});
+ set('yl','Invoiced in '+Y);roll('y',r.year);set('yc',pct(r.year,r.yearLY)+M(r.yearLY)+' at this point in '+L);
+ set('yf',r.fuelYear==null?'':M(r.year-r.fuelYear)+' without '+M(r.fuelYear)+' of fuel surcharge');
+ set('ml',mo+' to date');roll('m',r.month);set('mc',pct(r.month,r.monthLY)+M(r.monthLY)+' last year');
+ set('wl','Week of '+D(r.weekStart,md));roll('w',r.week);set('wc','Full week before: '+M(r.lastWeek));
+ $('key').innerHTML=`<i style="background:var(--orange)"></i>${esc(Y)}&emsp;<i style="background:var(--ly)"></i>${L}`;
+ const top=Math.max(1,...r.months.flatMap(x=>[N(x.ty),N(x.ly)])),h=v=>Math.max(0,N(v)/top*100);
+ $('bars').innerHTML=r.months.map((x,i)=>`<div class="mo" style="--i:${i}" title="${esc(x.m)}: ${x.ty==null?'no billing yet':full(x.ty)}, last year ${full(x.ly)}"><div class="b"><span class="l" style="height:${h(x.ly)}%"></span><span class="t" style="height:${h(x.ty)}%">${x.ty==null?'':`<b>${M(x.ty,1)}</b>`}</span></div>${esc(x.m)}</div>`).join('');
+ set('tw','Week of '+D(r.weekStart,md));set('tm',mo);
+ const best=Math.max(1,...r.reps.map(x=>N(x.year))),row=(n,v,c,b)=>`<tr class="${c}"><td>${b?`<div class="who">${esc(n)}<div><div class="bar" style="width:${Math.max(0,N(v.year)/best*100)}%"></div></div></div>`:esc(n)}</td><td>${M(v.week)}</td><td>${M(v.month)}</td><td class="y">${full(v.year)}</td></tr>`;
+ $('reps').innerHTML=r.reps.map(x=>row(x.name,x,'',1)).join('')+row('Sales team total',r.team,'sum')+row('House accounts, included above',r.house,'oth')+(r.backhaul?row('Backhaul brokers, separate from the team',r.backhaul,'oth'):'');
+ set('ah','Top accounts in '+mo);
+ drawAcc()}
+const turn=(a,n)=>{const k=still()||a.length<=n?0:off%(a.length-n+1);return a.slice(k,k+n).map((x,i)=>[x,k+i+1,i])};
+function drawAcc(){$('acc').innerHTML=turn(rev.accounts,4).map(([a,n,i])=>`<li style="--i:${i}"><span><s>${n}</s>${esc(a.name)}<em>${esc(a.rep)}</em></span><b>${M(a.v)}</b></li>`).join('')}
+function drawCrm(){const c=crm;set('ph',N(c.open)+' open opportunities');
+ $('st').innerHTML=c.stages.slice(0,4).map(s=>`<div><b>${N(s.n)}</b><span>${esc(s.name)}</span></div>`).join('');
+ drawMoves()}
+function drawMoves(){const c=crm,li=(x,t,i)=>`<li style="--i:${i}"><span>${esc(x.name)}<em>${t?`<span class="new">${t}</span>, `:''}${esc(x.stage)}, ${esc(x.rep)}</em></span><span class="day">${esc(new Date(x.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span></li>`;
+ $('mv').innerHTML=turn(c.wins.map(x=>[x,'Won']).concat(c.moves.map(x=>[x,x.isNew?'New':''])),3).map(([[x,t],,i])=>li(x,t,i)).join('')}
+function tick(){const t=new Date();set('clock',t.toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}));
+ if(rev){const late=t-new Date(rev.reportAt)>30*36e5;$('s1').className=late?'warn':'';
+  set('s1',(late?'No new DOMO report in over a day. ':'')+`Invoices through ${D(rev.through,{weekday:'short',month:'short',day:'numeric'})}, from the DOMO report of ${stamp(rev.reportAt)}. Totals include all invoices, fuel and backhaul. Fuel is by delivery month.`)}
+ else if(note)set('s1',note);
+ if(crm)set('s2','Pipeline from Less Annoying CRM, checked '+stamp(crm.updatedAt)+'.')}
+const safe=(f,...a)=>{try{f(...a)}catch(e){console.error(e)}};
+// ---- motion: scenery, convoy, count-ups, celebrations. Reads rev and crm, never changes them.
+const root=document.documentElement,keep=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
+const still=()=>root.classList.contains('still');
+const setStill=b=>{root.classList.toggle('still',b);set('motion',b?'Start motion':'Pause motion')};
+setStill((keep('tn-motion')??(matchMedia('(prefers-reduced-motion:reduce)').matches?'off':'on'))==='off');
+$('motion').onclick=()=>{setStill(!still());keep('tn-motion',still()?'off':'on')};
+function roll(id,v){const el=$(id),from=el._v||0,t0=performance.now(),me=el._r=(el._r||0)+1;v=N(v);el._v=v;const end=()=>{if(el._r===me)el.textContent=M(v)};
+ if(still()||document.hidden||from===v)return end();
+ const step=t=>{if(el._r!==me)return;const p=Math.min(1,Math.max(0,(t-t0)/1600));if(p===1)return end();el.textContent=M(from+(v-from)*(1-(1-p)**4));requestAnimationFrame(step)};requestAnimationFrame(step);setTimeout(end,1800)}
+const wave=(b,a,k,p)=>{let s=`M0 70`;for(let x=0;x<=2000;x+=20){const u=x/2000*Math.PI*2;s+=`L${x} ${(b+a*Math.sin(u*k+p)+a*.5*Math.sin(u*(k*2+1))).toFixed(1)}`}return s+'L2000 70Z'};
+const pine=(x,y)=>`<path d="M${x} ${y-22}l8 14h-4l6 10h-20l6-10h-4z" fill="var(--far)"/>`,
+ barn=x=>`<g transform="translate(${x} 26)"><path d="M0 14L12 2 34 2 46 14V36H0Z" fill="#8f2f24"/><path d="M-2 15L11 0H35L48 15" fill="none" stroke="#e9edf0" stroke-width="3"/><path d="M16 36V20H30V36Z" fill="#e9edf0"/><path d="M54 36V4a7 7 0 0 1 14 0V36Z" fill="#a9b0b8"/></g>`;
+const tile=(d,f,x='')=>{const s=`<svg viewBox="0 0 2000 70" preserveAspectRatio="none" aria-hidden="true">${x}<path d="${d}" fill="${f}"/></svg>`;return s+s};
+$('far').innerHTML=tile(wave(28,12,5,1),'var(--far)');
+$('near').innerHTML=tile(wave(54,5,4,0),'var(--near)',[60,85,420,700,722,744,1130,1400,1424,1850].map(x=>pine(x,52)).join('')+barn(540)+barn(1560));
+// Fleet drawn from the TN Trailer Guide side profiles. Guide units, ground at y=0, nose to the left; mirrored when placed.
+const wh=(x,r,hub='#596068',c='wr')=>`<g class="${c}"><circle cx="${x}" cy="${-r}" r="${r}" fill="#1c1c1e"/><circle cx="${x}" cy="${-r}" r="${r*.58}" fill="#d3d7db"/><path d="M${x-r*.42} ${-r}h${r*.84}M${x} ${-r*1.42}v${r*.84}" stroke="#7e858c" stroke-width="${r*.13}"/><circle cx="${x}" cy="${-r}" r="${r*.19}" fill="${hub}"/></g>`,
+ wheels=(a,r)=>a.map(x=>wh(x,r)).join(''),
+ or=d=>`<path d="${d}" fill="url(#tnO)" stroke="#8e3b12" stroke-width="2.600" stroke-linejoin="round"/>`,
+ hi=d=>`<path d="${d}" fill="none" stroke="#ffd2b0" stroke-width="2.600" stroke-linecap="round"/>`,
+ steel=(a,b,y,h)=>`<path d="M${a} ${y}H${b}V${y+h}H${a}Z" fill="#b9bfc5" stroke="#69707a" stroke-width="2.400"/><path d="M${a} ${y+3}H${b}" stroke="#fff" stroke-width="2"/>`,
+ wood=(a,b,y)=>`<path d="M${a} ${y-1.5}H${b}" stroke="#6e4a2c" stroke-width="3.500"/>`,
+ holes=(a,b,s,y,r=2.4)=>{let o='';for(let x=a;x<=b;x+=s)o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#5a240b"/>`;return o},
+ flag=(x,y)=>`<path d="M${x} ${y}V${y-26}" stroke="#4b5058" stroke-width="2.500"/><path d="M${x} ${y-26}l20 7-20 8z" fill="#f0392b"/>`;
+const tractor=`<path class="beam" d="M-36 -62L-250 -112V0H-36Z" fill="#ffeeb0"/>${or('M-30 -44H270V-34H-30Z')}<rect x="196" y="-51" width="54" height="8" rx="2" fill="#2f3337"/>
+<path d="M-34 -30V-72Q-32 -83 -20 -84L56 -92 64 -93 78 -126Q81 -131 90 -131H110Q128 -131 140 -146 146 -152 158 -152H196Q202 -152 202 -144V-46H68L46 -44A30 30 0 0 0 -20 -40L-26 -30Z" fill="url(#tnW)" stroke="#7e858c" stroke-width="2.800" stroke-linejoin="round"/>
+<path d="M-24 -46A34 34 0 0 1 50 -52" fill="none" stroke="#b9bfc5" stroke-width="4"/><path d="M66 -92L79 -124H92V-92ZM97 -92V-124H124V-98Q124 -92 118 -92ZM164 -126H186V-98H164Z" fill="#26313b" stroke="#151b21" stroke-width="2.600"/><path d="M94 -90V-50M130 -90V-50M158 -92V-52" stroke="#c3c9cf" stroke-width="2.400"/>
+<path d="M-4 -75L30 -78H200V-72H30Z" fill="#ee6a1f"/><path d="M4 -66.500L30 -69.500H200V-63.500H30Z" fill="#1f5fd6"/><path d="M18 -58L30 -60.500H200V-55H30Z" fill="#ee6a1f"/>${[166,175,184,193].map(x=>`<path d="M${x} -78.500h4L${x-4} -54.500h-4z" fill="#fff"/>`).join('')}
+<text transform="translate(147 -82) scale(-1 1)" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-style="italic" font-size="9" fill="#1f5fd6">TRANSPORT NATIONAL</text>
+<path d="M208 -46V-160Q208 -170 216 -172" fill="none" stroke="#dfe3e7" stroke-width="7"/><path d="M208 -52V-120" stroke="#9aa1a8" stroke-width="9"/><rect x="68" y="-108" width="6" height="18" rx="2" fill="#fff" stroke="#8c939a" stroke-width="2"/><path d="M-33 -63H-20L-23 -53H-33Z" fill="#fff6d0" stroke="#8c939a" stroke-width="2"/>
+<rect x="-42" y="-42" width="16" height="16" rx="2" fill="#d3d7db" stroke="#6e757c" stroke-width="2"/><rect x="-47" y="-45" width="6" height="22" fill="#f3d22b" stroke="#17181a" stroke-width="1.500"/>${flag(-38,-42)}
+<rect x="106" y="-48" width="52" height="22" rx="10" fill="#dfe3e7" stroke="#6e757c" stroke-width="2.400"/><path d="M122 -48V-26M142 -48V-26" stroke="#8a9097" stroke-width="2"/><path d="M70 -46H104V-24H74Z" fill="#c3c9cf" stroke="#6e757c" stroke-width="2.400"/><rect class="amber" x="162" y="-160" width="13" height="8" rx="2.500" fill="#ffa51e"/>
+${wh(12,20.5,'#ee6a1f')}${[150,192,234].map(x=>wh(x,20.5,'#ee6a1f')).join('')}`;
+const trailers=[
+ {n:'Perimeter design trailer',l:'generator enclosure',len:690,
+  s:`<path d="M134 -152H578V-17H134Z" fill="#e6e0d6" stroke="#8d8678" stroke-width="2.600"/><path d="M128 -158H584V-149H128Z" fill="#f4f1ea" stroke="#8d8678" stroke-width="2"/><path d="M134 -30H578V-17H134Z" fill="#33373c"/>${[196,250,304,358,412,466,520].map(x=>`<path d="M${x} -148V-31" stroke="#cbc3b5" stroke-width="2.500"/>`).join('')}<path d="M210 -132H238V-36H210ZM372 -132H400V-36H372ZM426 -132H454V-36H426Z" fill="none" stroke="#9c9483" stroke-width="3"/>${[-130,-116,-102,-88,-74,-60,-46].map(y=>`<path d="M530 ${y}H570M142 ${y}H186" stroke="#857d6d" stroke-width="5"/>`).join('')}
+  ${wood(4,66,-50)}${or('M0 -46Q0 -50 4 -50H66C90 -50 108 -38 108 -18L110 -3H96L94 -18C92 -32 84 -40 66 -40H14L0 -43Z')}${hi('M4 -46.500H66C88 -46.500 104 -36 105 -18')}${steel(320,530,-13,8)}${or('M110 -15H330V-3H110Z')}${or('M520 -15H600V-3H520Z')}${holes(124,316,20,-8)}${holes(534,590,18,-8)}${or('M598 -15L600 -38Q600 -40 604 -40H686Q690 -40 690 -36V-30H610V-3H598Z')}${hi('M605 -36.500H685')}${flag(686,-40)}${wheels([628,668],17.5)}`},
+ {n:'13-axle steerable perimeter',l:'power transformer',len:1048,
+  s:(()=>{const r=`${wheels([870,912,954],20.5)}${steel(842,1000,-52,8)}${or('M1054 -80Q1054 -84 1050 -84.300L846 -96V-58L1050 -66Q1054 -66 1054 -70Z')}${hi('M1048 -80L850 -91.500')}${holes(866,1040,30,-76,4)}${or('M790 -14V-92Q790 -98 796 -98L850 -96V-58C844 -44 820 -30 816 -10Q814 -3 808 -3H790Z')}${or('M1020 -84L1024 -108Q1025 -114 1030 -114H1044Q1049 -114 1050 -108L1054 -84Z')}${wheels([1104,1146,1188],20.5)}${wood(1004,1228,-54)}${or('M1000 -50Q1000 -54 1006 -54H1226Q1230 -54 1230 -50V-42H1012Q1002 -42 1000 -46Z')}${flag(1226,-54)}`;
+  return `<path d="M572 -132H774V-14H572Z" fill="#8b959e" stroke="#4f5860" stroke-width="2.600"/><path d="M566 -140H780V-130H566ZM572 -30H774V-14H572Z" fill="#6d7780" stroke="#4f5860" stroke-width="2"/>${[584,598,612,626,640,706,720,734,748,762].map(x=>`<path d="M${x} -122V-36" stroke="#5f6972" stroke-width="7"/>`).join('')}<rect x="580" y="-160" width="70" height="17" rx="8" fill="#a8b1b9" stroke="#4f5860" stroke-width="2"/>${[682,712,742].map(x=>`<path d="M${x} -140V-168" stroke="#8a4a32" stroke-width="11" stroke-dasharray="5 2"/><circle cx="${x}" cy="-171" r="5" fill="#d6dbe0"/>`).join('')}
+  ${wheels([350,392,434],20.5)}${or('M196 -50Q196 -54 200 -54H252L276 -46H466Q470 -46 470 -42V-36H280L256 -44H200Q196 -44 196 -47Z')}${or('M292 -80Q292 -84 296 -84.300L500 -96V-58L296 -66Q292 -66 292 -70Z')}${hi('M298 -80L498 -91.500')}${holes(306,490,30,-76,4)}${or('M496 -96L550 -98Q556 -98 556 -92V-3H538Q532 -3 530 -10C526 -30 502 -44 496 -58Z')}${or('M292 -84L296 -108Q297 -114 302 -114H316Q321 -114 322 -108L326 -84Z')}${steel(630,716,-12,7)}${or('M556 -14H640V-3H556Z')}${or('M706 -14H790V-3H706Z')}${holes(568,630,15,-8.500)}${holes(718,780,15,-8.500)}${r}`})(),off:-14},
+ {n:'Multi-axle steerable schnabel',l:'pressure vessel',len:1050,
+  s:`<rect x="326" y="-176" width="246" height="128" rx="40" fill="#dde2e6" stroke="#7a838b" stroke-width="3"/><path d="M328 -92H570Q566 -48 532 -48H366Q332 -48 328 -92Z" fill="#b3bbc2"/><path d="M376 -175V-49M449 -176V-48M522 -175V-49" stroke="#8a939b" stroke-width="4"/><path d="M430 -176V-188H468V-176" fill="#b3bbc2" stroke="#7a838b" stroke-width="2.500"/><path d="M316 -70H346V-150H316M582 -70H552V-150H582" fill="none" stroke="#4b5058" stroke-width="9"/>
+  ${wheels([118,160,202,678,720,952,994],20.5)}${or('M0 -46Q0 -50 4 -50H70V-43H6Q0 -43 0 -46Z')}${or('M60 -48Q60 -52 64 -52L150 -55C196 -57 232 -66 262 -88 280 -102 290 -112 300 -112H318V-68C296 -60 262 -46 222 -44L64 -42Q60 -42 60 -45Z')}${or('M232 -62L300 -168H316L252 -62V-58H232Z')}${or('M300 -186H318V-40H300Z')}${holes(309,309,1,-60)}${holes(309,309,1,-90)}${holes(309,309,1,-120)}${holes(309,309,1,-150)}
+  ${or('M580 -112H598C608 -112 620 -104 636 -90 660 -68 700 -58 750 -56L796 -54Q800 -54 800 -50V-44H680C640 -46 606 -58 580 -68Z')}${or('M580 -168H596L662 -62V-58H642V-62Z')}${or('M580 -186H598V-40H580Z')}${holes(589,589,1,-60)}${holes(589,589,1,-90)}${holes(589,589,1,-120)}${holes(589,589,1,-150)}<path d="M294 -60V-160M604 -60V-160" stroke="#c3c8cd" stroke-width="5"/>${or('M792 -46H880V-38H792Z')}${or('M880 -52Q880 -56 885 -56L1046 -52Q1050 -52 1050 -49V-42H892Q882 -42 880 -46Z')}${flag(1046,-52)}`},
+ {n:'Double drop (RGN)',l:'excavator',len:680,
+  s:`<rect x="196" y="-54" width="196" height="36" rx="18" fill="#24262a"/><path d="M216 -36H374" stroke="#6b7078" stroke-width="11" stroke-dasharray="11 9"/><path d="M190 -104H366V-60H190Z" fill="#e9ac1d" stroke="#8a6206" stroke-width="2.600"/><path d="M302 -152H366V-100H302Z" fill="#e9ac1d" stroke="#8a6206" stroke-width="2.600"/><path d="M311 -144H357V-106H311Z" fill="#26323d"/><path d="M200 -96H270V-70H200Z" fill="#c78f0c"/><path d="M360 -82L430 -158 500 -112" fill="none" stroke="#d99c12" stroke-width="19" stroke-linejoin="round"/><path d="M500 -112L486 -50" stroke="#c78f0c" stroke-width="14"/><path d="M462 -54H506L498 -19H456Z" fill="#5c656e"/>
+  ${wood(4,108,-50)}${or('M0 -46Q0 -50 4 -50H110Q114 -50 114 -46V-3H103L101 -20C100 -32 94 -40 80 -40H16L0 -43Z')}${hi('M5 -46.500H109')}${or('M114 -16Q318 -18.500 522 -16V-3Q318 -5.500 114 -3Z')}${hi('M116 -13Q318 -15.500 520 -13')}${holes(130,510,20,-8.500)}${or('M516 -16H522C538 -16 535 -38 554 -38H676Q680 -38 680 -34V-28H564C546 -28 549 -3 534 -3H516Z')}${flag(676,-38)}${wheels([588,630],17.5)}`},
+ {n:'Faymonville extendable double drop',l:'storage tank',len:1020,
+  s:`<rect x="222" y="-158" width="542" height="126" rx="50" fill="#e4e8ea" stroke="#7a838b" stroke-width="3"/><path d="M224 -76H762Q756 -32 714 -32H272Q230 -32 224 -76Z" fill="#b6bec5"/>${[320,430,540,650].map(x=>`<path d="M${x} -158V-32" stroke="#9aa3ab" stroke-width="4"/>`).join('')}<path d="M296 -16L310 -48H360L374 -16ZM612 -16L626 -48H676L690 -16Z" fill="#4b5058"/><path d="M470 -158V-170H510V-158" fill="#b6bec5" stroke="#7a838b" stroke-width="2.500"/>
+  <rect x="0" y="-72" width="44" height="18" rx="2" fill="#3a3f45"/>${wood(44,150,-56)}${or('M0 -56H152Q158 -56 161 -51L174 -32V-16L196 -15V-3H166V-34L156 -48H4Q0 -48 0 -51Z')}${hi('M3 -52.500H152Q157 -52 160 -46')}<path d="M118 -45L166 -28" stroke="#c3c8cd" stroke-width="5"/>${steel(330,700,-13,8)}${or('M196 -15H340V-3H196Z')}${or('M690 -15H790V-3H690Z')}${holes(214,328,22,-9)}${holes(708,780,22,-9)}${or('M784 -15H790V-40Q790 -42 793 -42H1017Q1020 -42 1020 -39V-32H806V-3H784Z')}${hi('M795 -38.500H1016')}${flag(1016,-42)}${wheels([838,892,946,1000],15)}`},
+ {n:'3-axle low profile expandable stepdeck',l:'bridge girders',len:960,
+  s:`<path d="M132 -112H930V-100H132ZM132 -46H930V-34H132Z" fill="#a8623f"/><path d="M132 -100H930V-46H132Z" fill="#80452b"/><path d="M132 -100H930" stroke="#5f301c" stroke-width="3"/>${Array.from({length:17},(_,i)=>`<path d="M${156+i*47} -100V-46" stroke="#bb7655" stroke-width="5"/>`).join('')}<path d="M210 -114V-28M450 -114V-28M700 -114V-28" stroke="#f3c545" stroke-width="4"/>
+  ${wheels([838,878,918],14.5)}${steel(430,710,-24,8)}${wood(4,90,-50)}${or('M0 -46Q0 -50 4 -50H88C94 -50 96 -48 97 -44L101 -31C102 -27 104 -26 109 -26H440V-14H420C380 -14 360 -8 300 -8H214C154 -8 124 -12 110 -12 103 -12 101 -34 95 -39.500Q92 -41 86 -41H40L0 -44Z')}${hi('M5 -46.500H88Q93 -46 94 -42')}${hi('M109 -22.500H438')}${or('M700 -26H786C799 -26 797 -32 812 -32H956Q960 -32 960 -28V-24H822C808 -24 811 -14 798 -14H700Z')}${holes(122,424,24,-18,2)}${flag(956,-32)}`}];
+const escort=(x,van)=>{const y=van?-55:-49;return `<g transform="translate(${x} 0) scale(2.100)"><path class="beam" d="M76 -20L150 -28V0H76Z" fill="#ffeeb0"/>${van
+ ?`<path d="M2 -8V-50Q2 -55 7 -55H50Q53 -55 55 -52L66 -32 74 -29Q77 -28 77 -24V-8Z" fill="#eef1f3" stroke="#8c939a" stroke-width="1"/><path d="M47 -33V-49H52L61 -33Z" fill="#26323d"/><path d="M42 -53V-10M20 -53V-10M3 -30H42" stroke="#c0c6cc" stroke-width="1.200"/><path d="M2 -24H77V-20H2Z" fill="#e97132"/>`
+ :`<path d="M1 -8V-29H30V-45Q30 -49 34 -49H49Q52 -49 54 -46L62 -31 74 -28Q78 -27 78 -23V-8Z" fill="#eef1f3" stroke="#8c939a" stroke-width="1"/><path d="M33 -31V-45H41V-31ZM44 -31V-45H50L57 -31Z" fill="#26323d"/><path d="M30 -29V-10M42.500 -30V-10" stroke="#c0c6cc" stroke-width="1.200"/><path d="M0 -31H31V-28H0Z" fill="#4b5058"/><path d="M1 -22H78V-18H1Z" fill="#e97132"/>`}
+ <path d="M${van?28:42} ${y-4}V${y}" stroke="#17181a" stroke-width="3"/><rect x="${van?11:26}" y="${y-13}" width="34" height="9" rx="1" fill="#f3d22b"/><path d="M${van?15:30} ${y-8.5}h26" stroke="#17181a" stroke-width="2.800" stroke-dasharray="3 1"/><rect class="amber" x="${van?24:39}" y="${y-18}" width="8" height="5" rx="2" fill="#ff9d1e"/>${wh(17,8.5,'#596068','wh')}${wh(63,8.5,'#596068','wh')}</g>`};
+let rigNo=new Date().getHours()%trailers.length;
+const nextRig=()=>{const t=trailers[rigNo++%trailers.length],off=t.off??222,rear=off+(t.off==null?t.len:1230),x0=190,nose=x0+rear,W=nose+48+30+162;
+ $('convoy').innerHTML=`<svg style="width:min(${(W*.05).toFixed(1)}rem,95vw)" viewBox="0 -196 ${W} 200" role="img" aria-label="Transport National tractor with ${t.n}, hauling a ${t.l}"><defs><linearGradient id="tnO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f98a4a"/><stop offset=".5" stop-color="#ec7636"/><stop offset="1" stop-color="#c4561c"/></linearGradient><linearGradient id="tnW" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#cdd2d7"/></linearGradient></defs>${escort(0,true)}<g transform="translate(${nose} 0) scale(-1 1)">${tractor}<g transform="translate(${off} 0)">${t.s}</g></g>${escort(nose+78,false)}</svg>`;
+ set('rig1',t.n);set('rig2','Hauling: '+t.l)};nextRig();
+let signNo=0,off=0;
+$('convoy').addEventListener('animationiteration',e=>{if(e.target===$('convoy'))nextRig()});
+function signs(){const a=[];if(rev){const mo=D(rev.through,{month:'long'});rev.reps.forEach(x=>N(x.month)>0&&a.push([x.name,M(x.month)+' in '+mo]));rev.accounts.slice(0,3).forEach(x=>a.push([x.name,M(x.v)+' in '+mo]))}
+ if(crm){a.push(['Open pipeline',N(crm.open)+' opportunities']);crm.wins.forEach(x=>a.unshift(['Won by '+x.rep,x.name]))}return a}
+const nextSign=()=>{const a=signs();if(a.length){const s=a[signNo++%a.length];set('sg1',s[0]);set('sg2',s[1])}};
+$('sign').addEventListener('animationiteration',nextSign);
+function sky(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,c=Math.cos(d.getMonth()/6*Math.PI),up=6.3+1.1*c,dn=18.4-2*c,isDay=h>=up&&h<=dn;
+ const f=isDay?(h-up)/(dn-up):((h-dn+24)%24)/(24-dn+up),p=Math.abs(h-up)<.7?'dawn':Math.abs(h-dn)<.7?'dusk':isDay?'day':'night';
+ $('road').className='road '+p+([11,0,1].includes(d.getMonth())?' snow':'');$('orb').style.cssText=`left:${4+f*92}%;top:${62-Math.sin(Math.PI*f)*44}%`}
+sky();setInterval(sky,6e4);
+let toastT;function party(msg){if(msg){set('toast',msg);$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),15e3)}
+ if(still()||document.hidden)return;const c=['#e97132','#fff','#f3c545','#b9bdc4'],box=$('party');box.innerHTML=Array.from({length:90},(_,i)=>`<i style="left:${Math.random()*100}%;background:${c[i%4]};--x:${(Math.random()*20-10).toFixed(1)}rem;--r:${Math.round(Math.random()*1400-700)}deg;animation-duration:${(2.6+Math.random()*2.4).toFixed(2)}s;animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`).join('');
+ clearTimeout(box._t);box._t=setTimeout(()=>box.replaceChildren(),6500)}
+$('cheer').onclick=$('road').onclick=()=>party('');
+let lit=0;setInterval(()=>{if(still())return;const t=[...document.querySelectorAll('#reps tr')].filter(x=>x.querySelector('.who'));t.forEach((x,i)=>x.classList.toggle('lit',i===lit%t.length));lit++},3500);
+setInterval(()=>{if(still()||document.hidden)return;off++;if(rev)safe(drawAcc);if(crm)safe(drawMoves)},12e3);
+const seen={};
+const take=(k,s)=>{if(!s.exists)return;const d=s.data(),j=JSON.stringify(d);if(seen[k]===j)return safe(tick);seen[k]=j;
+ if(k==='revenue'){const was=rev;rev=d;safe(drawRev);const up=was?N(d.year)-N(was.year):0;if(up>0)safe(party,'+'+full(up)+' invoiced')}
+ else{const was=crm;crm=d;safe(drawCrm);const w=was&&d.wins.find(x=>!was.wins.some(y=>y.name===x.name&&y.at===x.at));if(w)safe(party,'Won: '+w.name)}
+ if(signNo<1)nextSign();safe(tick)};
+tick();setInterval(tick,15e3);
+$('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{$('full').textContent='Press F11'})};
+document.addEventListener('fullscreenchange',()=>{document.querySelector('.tools').hidden=!!document.fullscreenElement});
+const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),clean=t=>String(t).toUpperCase().replace(/[^A-Z0-9]/g,'');let last='';
+async function load(code){const f=await fetch('data.json',{cache:'no-store'});if(!f.ok)throw Error('net');const t=await f.text();if(t===last)return;const d=JSON.parse(t);
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(d.salt),iterations:d.n},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},key,b64(d.ct))}catch{throw Error('code')}
+ const o=JSON.parse(new TextDecoder().decode(raw));last=t;document.body.classList.remove('locked');for(const k of['revenue','crm'])take(k,{exists:true,data:()=>o[k]})}
+let timer;async function unlock(v,typed){const code=clean(v);if(!code)return set('msg','Type the team code first.');set('msg','Opening…');
+ try{await load(code);keep('tn-code',code);set('msg','');clearInterval(timer);timer=setInterval(()=>load(code).catch(console.error),3e5)}
+ catch(e){set('msg',e.message==='code'?(typed?"That code didn't work. Check it and try again.":'The team code has changed. Enter the new one.'):"The board couldn't load. Check your connection and try again.")}}
+$('open').onsubmit=e=>{e.preventDefault();unlock($('code').value,true)};const linked=clean(location.hash.slice(1)),had=linked||keep('tn-code');if(had)unlock(had,!!linked);addEventListener('hashchange',()=>{const c=clean(location.hash.slice(1));if(c)unlock(c,true)});
+}</script></body></html>
