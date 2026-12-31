@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>TN Team Board</title>
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png"><meta name="theme-color" content="#17181a"><meta name="apple-mobile-web-app-title" content="TN Board">
 <style>
 @font-face{font-family:"Barlow";font-weight:500;src:url(barlow-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:600;src:url(barlow-latin-600-normal.woff2) format("woff2")}
@@ -21,16 +22,23 @@ h2{font-size:2.3rem;margin-bottom:1.1rem}
 #gate img{width:min(280px,70vw);height:auto}#gate h1{font-size:34px}#gate form{display:grid;gap:12px;width:min(340px,86vw)}#gate label{color:var(--soft)}
 #code{font:600 20px Barlow,Arial;text-align:center;letter-spacing:.06em;padding:12px;min-height:48px;border-radius:6px;border:1px solid #70757d;background:var(--panel);color:#fff}#code:focus-visible{outline:3px solid var(--orange)}
 #gate button{font-size:17px;min-height:48px;border-radius:6px;background:var(--orange);color:var(--black);border:0}#msg{min-height:1.4em}
-</style></head><body class="locked"><main id="gate"><img src="logo.png" alt="Transport National"><h1>Team board</h1><form id="open"><label for="code">Enter the team code</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Open the board</button></form><p id="msg" role="status"></p><p class="soft">You only need to do this once on each device.</p></main><div class="board">
+#gate button.plain{background:none;color:#fff;border:1px solid #70757d;padding:0 18px}
+#how{margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);color:#fff;font:500 17px/1.45 Barlow,Arial,sans-serif}#how::backdrop{background:rgb(0 0 0/.7)}
+#how h2{font-size:30px;margin-bottom:8px}#how h3{font:600 22px/1.2 "Barlow Condensed",Arial;margin:18px 0 6px;color:var(--orange)}#how ol{padding-left:24px}#how li{margin:5px 0}#how p+p{margin-top:8px}#how button{width:100%;margin-top:20px;min-height:48px;font-size:17px;background:var(--orange);color:var(--black);border:0;border-radius:6px}#how .plats{display:flex;flex-direction:column}#how .plats.droid section:last-child{order:-1}
+</style></head><body class="locked"><main id="gate"><img src="logo.png" alt="Transport National"><h1>Team board</h1><form id="open"><label for="code">Enter the team code</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Open the board</button></form><p id="msg" role="status"></p><p class="soft">You only need to do this once on each device.</p><button type="button" class="plain" data-how>Add this to your phone</button></main>
+<dialog id="how" aria-labelledby="howt"><h2 id="howt" tabindex="-1" autofocus style="outline:0">Add the board to your phone</h2><p>It opens from its own icon like an app and updates itself. There is nothing to download from an app store.</p><div class="plats" id="plats">
+<section><h3>iPhone</h3><ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button, the square with an arrow pointing up. If you don't see it, tap <b>•••</b> first.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>If you see <b>Open as Web App</b>, leave it on. Tap <b>Add</b>.</li></ol></section>
+<section><h3>Android</h3><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b> or <b>Add</b> to finish.</li></ol></section></div>
+<h3>The first time you open it</h3><p>Enter the team code once more. The icon keeps its own copy, so you may be asked even if the web page already knows you.</p><p>If you opened this from a text or email and don't see these choices, open the page in Safari or Chrome first.</p><button type="button" id="howx">Done</button></dialog><div class="board">
 <style>
 header{grid-area:top;display:flex;align-items:center;gap:2rem;padding-block:1.8rem}
 header img{height:5.4rem;width:auto;display:block}
 header h1{font-size:2.6rem;margin-left:auto;text-align:right}header p{font-size:1.5rem;margin-top:.4rem}
-.tools{display:flex;gap:.8rem}button{font:600 max(1.35rem,13px)/1 Barlow,Arial,sans-serif;color:#fff;background:var(--panel);border:1px solid var(--rule);border-radius:.5rem;padding:0 1.2rem;min-height:3.6rem;cursor:pointer}
-button:hover{background:#33363a}button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}[hidden]{display:none!important}
+.tools{display:flex;gap:.8rem}.tools a{display:inline-flex;align-items:center;text-decoration:none;border-color:var(--orange)!important}button,.tools a{font:600 max(1.35rem,13px)/1 Barlow,Arial,sans-serif;color:#fff;background:var(--panel);border:1px solid var(--rule);border-radius:.5rem;padding:0 1.2rem;min-height:3.6rem;cursor:pointer}
+button:hover,.tools a:hover{background:#33363a}button:focus-visible,.tools a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}[hidden]{display:none!important}
 </style>
 <header><img src="logo.png" alt="Transport National"><h1>Sales board<p class="soft" id="clock"></p></h1>
-<div class="tools"><button id="cheer">Celebrate</button><button id="motion">Pause motion</button><button id="full">Full screen</button></div></header>
+<div class="tools"><button id="cheer">Celebrate</button><button id="motion">Pause motion</button><button id="full">Full screen</button><button data-how>Add to phone</button><a href="https://trimble-tt-1000409.domo.com/" target="_blank" rel="noopener noreferrer">DOMO</a><a href="https://account.lessannoyingcrm.com/" target="_blank" rel="noopener noreferrer">CRM</a></div></header>
 <style>
 .road{grid-area:road;position:relative;height:15.8rem;overflow:hidden;padding:0!important;background:linear-gradient(var(--s1),var(--s2));cursor:pointer;contain:strict}
 .road>*{position:absolute}.road svg{display:block}
@@ -78,7 +86,7 @@ button:hover{background:#33363a}button:focus-visible{outline:3px solid var(--ora
 #fx{inset:0;overflow:hidden;pointer-events:none}#fx i{position:absolute;top:-2.4rem;width:1.7rem;animation:drift linear infinite}#fx i svg{width:100%;height:auto;animation:turn 3.4s ease-in-out infinite alternate}#fx i.pop{width:8rem;animation:pop 4.5s ease-out infinite}#fx i.pop svg{animation:none}
 @keyframes drift{to{transform:translate(var(--x),19rem)}}@keyframes turn{from{transform:rotate(-50deg)}to{transform:rotate(60deg)}}@keyframes pop{0%{transform:scale(0);opacity:1}35%{transform:scale(1);opacity:1}60%,100%{transform:scale(1.12);opacity:0}}
 #lights{inset:0 0 auto;height:2.6rem;background-repeat:repeat-x;background-size:24rem 2.6rem;pointer-events:none}#lights:not([hidden]){animation:glow 2.4s steps(1) infinite}@keyframes glow{50%{filter:brightness(1.35) saturate(1.2)}}
-#deco svg{height:7rem}#today{right:1.2rem;top:1rem;max-width:34rem;background:rgb(23 24 26/.82);border-radius:.5rem;padding:.6rem 1rem;color:#fff;font-size:1.3rem;line-height:1.25;text-align:right}#today b{display:block;font:600 1.7rem/1.1 "Barlow Condensed",Arial}
+#deco svg{height:7rem}#today{right:1.2rem;top:1rem;max-width:42rem;background:#17181a;border-radius:.5rem;padding:.6rem 1rem;color:#fff;font-size:1.3rem;line-height:1.25;text-align:right}#today b{display:block;font:600 1.7rem/1.1 "Barlow Condensed",Arial}
 .still #fx{display:none}#sign,#rig,#today{z-index:2}#toast{z-index:3}@media (max-width:599px){#today{max-width:27rem;background:#17181a}#today b{font-size:1.6rem}#today span{font-size:1.2rem}}
 </style>
 <div class="road day" id="road" title="Click for confetti"><div id="stars"></div><div id="orb"></div><div class="cloud" style="top:1.6rem"></div><div class="cloud" style="top:3.6rem;animation-delay:-55s;animation-duration:190s"></div><div class="cloud" style="top:.8rem;animation-delay:-120s;animation-duration:170s"></div>
@@ -352,6 +360,9 @@ const take=(k,s)=>{if(k==='notes'){notes=s.exists?s.data():{items:[]};return saf
  else{const was=crm;crm=d;safe(drawCrm);const w=was&&d.wins.find(x=>!was.wins.some(y=>y.name===x.name&&y.at===x.at));if(w)safe(party,'Won: '+w.name)}
  if(signNo<1)nextSign();safe(drawShouts);safe(tick)};
 tick();setInterval(tick,15e3);setInterval(()=>safe(drawNotes),6e4);
+// Add to phone: the reader's own kind of phone comes first; not offered once the board is already running as an app.
+$('plats').classList.toggle('droid',/Android/i.test(navigator.userAgent));const asApp=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+document.querySelectorAll('[data-how]').forEach(b=>{b.hidden=asApp;b.onclick=()=>{$('how').showModal();$('how').scrollTop=0}});$('howx').onclick=()=>$('how').close();$('how').onclick=e=>{if(e.target===$('how'))$('how').close()};
 $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{$('full').textContent='Press F11'})};
 document.addEventListener('fullscreenchange',()=>{document.querySelector('.tools').hidden=!!document.fullscreenElement});
 const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),clean=t=>String(t).toUpperCase().replace(/[^A-Z0-9]/g,'');let last='';
