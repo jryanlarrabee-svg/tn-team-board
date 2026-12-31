@@ -8,14 +8,14 @@
 @font-face{font-family:"Barlow";font-weight:600;src:url(barlow-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:600;src:url(barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;src:url(barlow-condensed-latin-700-normal.woff2) format("woff2")}
-:root{--bg:#17181a;--panel:#212326;--rule:#383b40;--ink:#fff;--soft:#b9bdc4;--orange:#e97132;--black:#141414;--ly:#70757d;--base:min(calc(100vw/72),calc(100dvh/(176 + var(--nx,0))))}
+:root{--bg:#17181a;--panel:#212326;--rule:#383b40;--ink:#fff;--soft:#b9bdc4;--orange:#e97132;--black:#141414;--ly:#70757d;--base:min(calc(100vw/72),max(7.1px,calc(100dvh/(180 + var(--nx,0)))))}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{font-size:var(--base);height:100%}
 body{min-height:100%;background:var(--bg);color:var(--ink);color-scheme:dark;font:500 1.45rem/1.35 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,.n{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;line-height:1}
 h2{font-size:2.3rem;margin-bottom:1.1rem}
 .soft{color:var(--soft)}
-.board{min-height:100dvh;display:grid;grid-template:"top" auto "road" auto "notes" auto "shout" auto "hero" auto "chart" minmax(20rem,1fr) "team" auto "low" auto "foot" auto/minmax(0,1fr)}
+.board{min-height:100dvh;display:grid;grid-template:"top" auto "road" auto "notes" auto "shout" auto "go" auto "hero" auto "chart" minmax(20rem,1fr) "team" auto "low" auto "foot" auto/minmax(0,1fr)}
 .board>*{padding-inline:3rem}
 </style><style>
 .locked .board{display:none}#gate{display:none}.locked #gate{min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;font-size:17px;text-align:center}
@@ -105,6 +105,17 @@ button:hover,.tools a:hover{background:#33363a}button:focus-visible,.tools a:foc
 <section class="notes" id="notes" hidden><h2>Reminders</h2><ul id="nl"></ul></section>
 <section class="shout" id="shout" hidden><h2>Shout-outs</h2><ul id="sh"></ul></section>
 <style>
+#sh strong{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25;min-height:2.5em}
+.go{grid-area:go;padding-block:.4rem 1.7rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem 3rem}.go h2{margin-bottom:.8rem}.go h2 span{font:500 1.4rem Barlow,Arial;margin-left:1.2rem}
+#lk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}#lk li{background:var(--panel);border:1px solid var(--orange);border-radius:.6rem;padding:1rem 1.4rem;animation:slide .6s ease-out both;animation-delay:calc(var(--i)*90ms)}
+#lk b{display:block;font:600 2rem/1.1 "Barlow Condensed",Arial;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lk span{display:block;font-size:1.45rem;line-height:1.25;margin-top:.3rem}#lk strong{display:block;font-weight:600;font-size:1.45rem;line-height:1.25;color:var(--orange);margin-top:.4rem}#lk em{font-style:normal;font-size:1.3rem;color:var(--soft)}
+#nm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.4rem}#nm li{display:flex;justify-content:space-between;gap:1.2rem;align-items:center;border-top:1px solid var(--rule);padding:.6rem 0;animation:slide .6s ease-out both;animation-delay:calc(var(--i)*70ms)}#nm li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nm em{display:block;font-style:normal;font-size:1.3rem;color:var(--orange);overflow:hidden;text-overflow:ellipsis}#nm small{font-size:1.3rem;color:var(--soft);white-space:nowrap}
+#push{grid-column:1/-1;background:var(--orange);color:var(--black);border-radius:.6rem;padding:.8rem 1.4rem;font-size:1.5rem;font-weight:600}
+@media (min-aspect-ratio:1/1) and (min-width:700px){.go{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}#nm{grid-template-columns:minmax(0,1fr)}#nm li{padding:.42rem 0}}
+@media (max-width:599px){.go{padding-block:6px 20px;gap:20px}#lk,#nm{grid-template-columns:minmax(0,1fr)}#lk b,#nm li>span,#nm em{white-space:normal}#sh strong{min-height:0}#lk span,#lk strong,#nm em,#push{font-size:1.5rem}#nm li{padding:.9rem 0;font-size:1.6rem}.go h2 span{display:block;margin:.4rem 0 0}}
+</style>
+<section class="go" id="go" hidden><div id="lkw"><h2>Lookouts<span class="soft">Opportunities worth chasing</span></h2><ul id="lk"></ul></div><div id="nmw"><h2>Next moves<span class="soft">See your name? Make the call.</span></h2><ul id="nm"></ul></div><button id="all" hidden>Show all</button><p id="push" hidden></p></section>
+<style>
 .hero{grid-area:hero;background:var(--orange);color:var(--black);display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;padding-block:1.8rem;align-items:center}
 .hero .lab{font-size:1.7rem;font-weight:600}.hero .big{font-size:10.6rem;font-weight:700;letter-spacing:-.02em;margin:.5rem 0 .8rem}
 .hero .mid{font-size:5rem;font-weight:700}.hero small{font-size:1.5rem;display:block;margin-top:.3rem}
@@ -136,7 +147,7 @@ tr.sum td{border-top:2px solid var(--orange);font-weight:600}tr.oth td{color:var
 .stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1rem}.stages b{font:600 3.4rem/1 "Barlow Condensed",Arial;display:block}.stages span{font-size:1.3rem;line-height:1.2;color:var(--soft);display:block;margin-top:.3rem}
 .low .day{font:500 1.35rem Barlow,Arial;color:var(--soft)}.new{color:var(--orange)}
 footer{grid-area:foot;padding-block:1.2rem 1.6rem;font-size:1.3rem;color:var(--soft)}footer .warn{color:#fff;font-weight:600}
-@media (min-aspect-ratio:1/1) and (min-width:700px){:root{--base:min(calc(100vw/128),calc(100dvh/(126 + var(--nx,0))))}.board{grid-template:"top top" auto "road road" auto "notes notes" auto "shout shout" auto "hero team" auto "chart team" minmax(16rem,1fr) "low low" auto "foot foot" auto/minmax(0,1.05fr) minmax(0,1fr)}.team{margin-right:3rem;padding-inline:2.4rem}td:first-child{width:42%;padding-right:.6rem}.who{grid-template-columns:14rem minmax(0,1fr)}td{padding-block:1.3rem}tr.oth td{padding-block:.9rem}td.y{font-size:2rem}td+td,th+th{padding-left:1rem}th{white-space:nowrap}.hero{margin-left:3rem;padding-inline:2.4rem}.hero .big{font-size:8rem}.hero .mid{font-size:4rem}header{padding-block:1.2rem}footer{padding-block:.8rem 1rem}}
+@media (min-aspect-ratio:1/1) and (min-width:700px){:root{--base:min(calc(100vw/128),max(7.1px,calc(100dvh/(129 + var(--nx,0)))))}.board{grid-template:"top top" auto "road road" auto "notes notes" auto "shout shout" auto "go go" auto "hero team" auto "chart team" minmax(16rem,1fr) "low low" auto "foot foot" auto/minmax(0,1.05fr) minmax(0,1fr)}.team{margin-right:3rem;padding-inline:2.4rem}td:first-child{width:42%;padding-right:.6rem}.who{grid-template-columns:14rem minmax(0,1fr)}td{padding-block:1.3rem}tr.oth td{padding-block:.9rem}td.y{font-size:2rem}td+td,th+th{padding-left:1rem}th{white-space:nowrap}.hero{margin-left:3rem;padding-inline:2.4rem}.hero .big{font-size:8rem}.hero .mid{font-size:4rem}header{padding-block:1.2rem}footer{padding-block:.8rem 1rem}}
 @media (max-width:599px){:root{--base:10px}.board>*{padding-inline:16px}header{flex-wrap:wrap}.hero,.low{grid-template-columns:minmax(0,1fr)}.hero .big{font-size:8.4rem}.chart{height:34rem}#bars{gap:.3rem}.mo b{font-size:1.3rem}.mo{font-size:1.3rem}td{font-size:1.5rem}td:first-child{width:auto;padding-right:.8rem;white-space:normal}.who{display:block}.bar{height:.5rem;margin-top:.4rem}td.y{font-size:1.75rem}tr.oth td.y{font-size:1.5rem}th{font-size:1.3rem;padding-left:.8rem}.stages{grid-template-columns:repeat(2,1fr)}}
 </style>
 <section class="low"><div><h2 id="ah">Top accounts this month</h2><ul id="acc"></ul></div>
@@ -183,7 +194,19 @@ function tick(){const t=new Date();set('clock',t.toLocaleString('en-US',{weekday
 let notes=null,noteSig='';const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function drawNotes(){const now=isoDay(new Date()),a=(notes?.items||[]).filter(x=>x&&String(x.text||'').trim()&&(!x.until||x.until>=now)).slice(0,8),j=JSON.stringify([a,now,innerWidth<600]);if(j===noteSig)return;noteSig=j;
  $('notes').hidden=!a.length;$('nl').className=a.length<2?'one':'';$('nl').innerHTML=a.map(x=>`<li>${esc(x.text)}${x.until?` <small>through ${esc(D(x.until,{weekday:'short',month:'short',day:'numeric'}))}</small>`:''}</li>`).join('');
- const root=document.documentElement;root.style.setProperty('--nx',a.length?(($('notes').offsetHeight||0)/parseFloat(getComputedStyle(root).fontSize)).toFixed(1):0)}
+ fit()}
+function fit(){const root=document.documentElement,h=$('notes').offsetHeight+$('go').offsetHeight;root.style.setProperty('--nx',(h/parseFloat(getComputedStyle(root).fontSize)).toFixed(1))}
+// From the CRM: highlights picked from the reps' own notes (spot), and next moves worked out from open quotes and follow-ups (crm.next).
+let spot=null;const fresh=x=>x&&(!x.until||x.until>=isoDay(new Date())),live=k=>spot&&(Date.now()-new Date(spot.date+'T12:00'))/864e5<=10?(spot[k]||[]).filter(fresh):[];
+const mix=a=>{const g=['quote','due','ready'].map(k=>a.filter(x=>x.kind===k)),o=[];while(g.some(x=>x.length))g.forEach(x=>x.length&&o.push(x.shift()));return o};
+let goNo=0,all=false;function drawGo(){const small=innerWidth<600,wide=matchMedia('(min-aspect-ratio:1/1) and (min-width:700px)').matches,lk=live('look'),nm=mix(crm?.next||[]),day=s=>D(s,{month:'short',day:'numeric'}),
+  win=(a,n)=>{if(a.length<=n||still())return a.slice(0,n);const k=goNo*n%a.length;return Array.from({length:n},(_,i)=>a[(k+i)%a.length])};
+ const act=x=>x.kind==='quote'?`Quote out since ${day(x.at)}. Ask for the answer.`:x.kind==='due'?`Follow-up due ${day(x.at)}. Reach out.`:'Ready to quote. Get them a number.';
+ $('lkw').hidden=!lk.length;$('nmw').hidden=!nm.length;$('go').hidden=!lk.length&&!nm.length;
+ $('lk').innerHTML=win(lk,small?(all?8:4):2).map((x,i)=>`<li style="--i:${i}"><b>${esc(x.name)}</b><span>${esc(x.text)}</span><strong>${esc(x.go)}</strong><em>${esc(x.rep)}</em></li>`).join('');
+ $('nm').innerHTML=win(nm,small?(all?14:4):wide?3:4).map((x,i)=>`<li style="--i:${i}"><span>${esc(x.name)}<em>${esc(act(x))}</em></span><small>${esc(x.rep)}</small></li>`).join('');
+ $('all').hidden=!small||all||lk.length<=4&&nm.length<=4;$('all').onclick=()=>{all=true;drawGo()};
+ const p=$('push');p.hidden=!(crm?.mine>0);if(!p.hidden)p.textContent=`Team goal: each of us moves 3 opportunities this week. ${N(crm.mine)} are open, and ${N(crm.touch30)} were updated in the last 30 days.`;fit()}
 // Shout-outs: one per person, worked out from the same numbers. Good news only; no names or figures live in this file.
 function shouts(){const a=[],day=s=>new Date(s).toLocaleDateString('en-US',{month:'short',day:'numeric'}),wins=crm?.wins||[],moves=crm?.moves||[];
  if(rev){const mo=D(rev.through,{month:'long'}),lead=Math.max(...rev.reps.map(x=>N(x.month)));
@@ -194,7 +217,9 @@ function shouts(){const a=[],day=s=>new Date(s).toLocaleDateString('en-US',{mont
    if(head)a.push([x.name,head,m===lead&&m>0&&!w?M(m)+' invoiced so far':more])}}
  for(const z of [...wins.map(x=>[x,1]),...moves.map(x=>[x,0])]){const[x,won]=z;if(!x.rep||a.some(q=>q[0]===x.rep)||rev?.reps.some(q=>q.name===x.rep)||Date.now()-new Date(x.at)>45*864e5)continue;
   a.push([x.rep,won?'Won '+x.name:x.isNew?'New opportunity: '+x.name:'Moving the pipeline',won?'Closed '+day(x.at):x.isNew?x.stage+', '+day(x.at):x.name+': '+x.stage+', '+day(x.at)])}
- return a}
+ for(const z of live('shouts')){const q=a.find(y=>y[0]===z.rep);if(q){q[2]=q[1];q[1]=z.text}else a.push([z.rep,z.text,z.name])}
+ for(const z of crm?.act||[]){const q=a.find(y=>y[0]===z.rep);if(q&&!q[2])q[2]=N(z.n)+' CRM notes in the last 30 days';else if(!q&&N(z.n)>2)a.push([z.rep,'Staying close to customers',N(z.n)+' CRM notes in the last 30 days'])}
+ const top=new Set(live('shouts').map(z=>z.rep));return a.sort((x,y)=>top.has(y[0])-top.has(x[0]))}
 let shNo=0;function drawShouts(){const a=shouts(),n=innerWidth<600||still()?a.length:4,pages=Math.max(1,Math.ceil(a.length/n)),k=shNo%pages*n;$('shout').hidden=!a.length;
  const v=a.slice(k,k+n);if(pages>1)while(v.length<n)v.push(a[(k+v.length)%a.length]);
  $('sh').innerHTML=v.map((x,i)=>`<li style="--i:${i}"><b>${esc(x[0])}</b><strong>${esc(x[1])}</strong><span>${esc(x[2])}</span></li>`).join('')}
@@ -341,7 +366,7 @@ const nextRig=()=>{const i=rigNo%trailers.length,t=trailers[i],pick=(Math.floor(
 let signNo=0,off=0;
 $('convoy').addEventListener('animationiteration',e=>{if(e.target===$('convoy'))nextRig()});
 function signs(){const a=[];if(rev){const mo=D(rev.through,{month:'long'});rev.reps.forEach(x=>N(x.month)>0&&a.push([x.name,M(x.month)+' in '+mo]));rev.accounts.slice(0,3).forEach(x=>a.push([x.name,M(x.v)+' in '+mo]))}
- if(crm){a.push(['Open pipeline',N(crm.open)+' opportunities']);crm.wins.forEach(x=>a.unshift(['Won by '+x.rep,x.name]))}return a}
+ if(crm){a.push(['Open pipeline',N(crm.open)+' opportunities']);crm.wins.forEach(x=>a.unshift(['Won by '+x.rep,x.name]))}live('look').slice(0,4).forEach(x=>a.push(['Lookout',x.name]));return a}
 const nextSign=()=>{const a=signs();if(a.length){const s=a[signNo++%a.length];set('sg1',s[0]);set('sg2',s[1])}};
 $('sign').addEventListener('animationiteration',nextSign);
 function sky(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,c=Math.cos(d.getMonth()/6*Math.PI),up=6.3+1.1*c,dn=18.4-2*c,isDay=h>=up&&h<=dn;
@@ -353,11 +378,12 @@ let toastT;function party(msg){if(msg){set('toast',msg);$('toast').classList.add
  clearTimeout(box._t);box._t=setTimeout(()=>box.replaceChildren(),6500)}
 $('cheer').onclick=$('road').onclick=()=>party('');
 let lit=0;setInterval(()=>{if(still())return;const t=[...document.querySelectorAll('#reps tr')].filter(x=>x.querySelector('.who'));t.forEach((x,i)=>x.classList.toggle('lit',i===lit%t.length));lit++},3500);
-setInterval(()=>{if(still()||document.hidden)return;off++;if(rev)safe(drawAcc);if(crm)safe(drawMoves);if(innerWidth>=600){shNo++;safe(drawShouts)}},12e3);
+setInterval(()=>{if(still()||document.hidden)return;off++;if(rev)safe(drawAcc);if(crm)safe(drawMoves);if(innerWidth>=600){shNo++;safe(drawShouts)}},12e3);setInterval(()=>{if(still()||document.hidden||innerWidth<600)return;goNo++;safe(drawGo)},16e3);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>safe(drawGo),200)});
 const seen={};
-const take=(k,s)=>{if(k==='notes'){notes=s.exists?s.data():{items:[]};return safe(drawNotes)}if(!s.exists)return;const d=s.data(),j=JSON.stringify(d);if(seen[k]===j)return safe(tick);seen[k]=j;
+const take=(k,s)=>{if(k==='spot'){spot=s.exists?s.data():null;safe(drawShouts);return safe(drawGo)}if(k==='notes'){notes=s.exists?s.data():{items:[]};return safe(drawNotes)}if(!s.exists)return;const d=s.data(),j=JSON.stringify(d);if(seen[k]===j)return safe(tick);seen[k]=j;
  if(k==='revenue'){const was=rev;rev=d;safe(drawRev);const up=was?N(d.year)-N(was.year):0;if(up>0)safe(party,'+'+full(up)+' invoiced')}
- else{const was=crm;crm=d;safe(drawCrm);const w=was&&d.wins.find(x=>!was.wins.some(y=>y.name===x.name&&y.at===x.at));if(w)safe(party,'Won: '+w.name)}
+ else{const was=crm;crm=d;safe(drawCrm);safe(drawGo);const w=was&&d.wins.find(x=>!was.wins.some(y=>y.name===x.name&&y.at===x.at));if(w)safe(party,'Won: '+w.name)}
  if(signNo<1)nextSign();safe(drawShouts);safe(tick)};
 tick();setInterval(tick,15e3);setInterval(()=>safe(drawNotes),6e4);
 // Add to phone: the reader's own kind of phone comes first; not offered once the board is already running as an app.
@@ -369,7 +395,7 @@ const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),clean=t=>String(t).toUp
 async function load(code){const f=await fetch('data.json',{cache:'no-store'});if(!f.ok)throw Error('net');const t=await f.text();if(t===last)return;const d=JSON.parse(t);
  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(d.salt),iterations:d.n},base,{name:'AES-GCM',length:256},false,['decrypt']);
  let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},key,b64(d.ct))}catch{throw Error('code')}
- const o=JSON.parse(new TextDecoder().decode(raw));last=t;document.body.classList.remove('locked');for(const k of['revenue','crm'])take(k,{exists:true,data:()=>o[k]});take('notes',{exists:!!o.notes,data:()=>o.notes})}
+ const o=JSON.parse(new TextDecoder().decode(raw));last=t;document.body.classList.remove('locked');for(const k of['revenue','crm'])take(k,{exists:true,data:()=>o[k]});take('notes',{exists:!!o.notes,data:()=>o.notes});take('spot',{exists:!!o.spot,data:()=>o.spot})}
 let timer;async function unlock(v,typed){const code=clean(v);if(!code)return set('msg','Type the team code first.');set('msg','Opening…');
  try{await load(code);keep('tn-code',code);set('msg','');clearInterval(timer);timer=setInterval(()=>load(code).catch(console.error),3e5)}
  catch(e){set('msg',e.message==='code'?(typed?"That code didn't work. Check it and try again.":'The team code has changed. Enter the new one.'):"The board couldn't load. Check your connection and try again.")}}
